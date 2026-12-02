@@ -542,6 +542,8 @@
       
         
       
+        
+      
     
     
     
@@ -773,22 +775,33 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#2-generacion-del-macro-openram-sky130_sram_32x32" class="md-nav__link">
+  <a href="#1-analisis-de-area-en-4x2-tiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Generación del Macro OpenRAM (sky130_sram_32x32)
+        1 Análisis de Área en 4x2 Tiles
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Generación del Macro OpenRAM (sky130_sram_32x32)">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-generacion-del-macro-openram-sky130_sram_32x32_2rw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Generación del Macro OpenRAM (sky130_sram_32x32_2rw)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Generación del Macro OpenRAM (sky130_sram_32x32_2rw)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-archivo-de-configuracion-sram_32x32_configpy" class="md-nav__link">
+  <a href="#21-archivo-de-configuracion-sram_32x32_2rw_configpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.1 Archivo de Configuración (sram_32x32_config.py)
+        2.1 Archivo de Configuración (sram_32x32_2rw_config.py)
       
     </span>
   </a>
@@ -812,10 +825,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-modelo-blackbox-verilog-sky130_sram_32x32_bbv" class="md-nav__link">
+  <a href="#3-modelo-blackbox-verilog-sky130_sram_32x32_2rw" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Modelo Blackbox Verilog (sky130_sram_32x32_bb.v)
+        3. Modelo Blackbox Verilog (sky130_sram_32x32_2rw)
       
     </span>
   </a>
@@ -934,6 +947,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tinytapeout_github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue en Tiny Tapeout (GitHub & OpenLane)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -968,22 +1009,33 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#2-generacion-del-macro-openram-sky130_sram_32x32" class="md-nav__link">
+  <a href="#1-analisis-de-area-en-4x2-tiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Generación del Macro OpenRAM (sky130_sram_32x32)
+        1 Análisis de Área en 4x2 Tiles
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2. Generación del Macro OpenRAM (sky130_sram_32x32)">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-generacion-del-macro-openram-sky130_sram_32x32_2rw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Generación del Macro OpenRAM (sky130_sram_32x32_2rw)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Generación del Macro OpenRAM (sky130_sram_32x32_2rw)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-archivo-de-configuracion-sram_32x32_configpy" class="md-nav__link">
+  <a href="#21-archivo-de-configuracion-sram_32x32_2rw_configpy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.1 Archivo de Configuración (sram_32x32_config.py)
+        2.1 Archivo de Configuración (sram_32x32_2rw_config.py)
       
     </span>
   </a>
@@ -1007,10 +1059,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-modelo-blackbox-verilog-sky130_sram_32x32_bbv" class="md-nav__link">
+  <a href="#3-modelo-blackbox-verilog-sky130_sram_32x32_2rw" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Modelo Blackbox Verilog (sky130_sram_32x32_bb.v)
+        3. Modelo Blackbox Verilog (sky130_sram_32x32_2rw)
       
     </span>
   </a>
@@ -1055,51 +1107,54 @@
 </ul>
 </div>
 <h1 id="creacion-de-la-memoria-usando-openram">Creacion de la memoria usando OpenRam</h1>
-<p>Este apartado describe el proceso de creación del macro de memoria RAM estática síncrona (<strong>OpenRAM 32×32</strong>, 32 palabras de 32 bits = 128 bytes) a través de <strong>OpenRAM</strong> sobre la tecnología SkyWater 130nm (Sky130A), con máscara de escritura por byte (<code>wmask0[3:0]</code>), dimensionado para el SoC <strong>femto_UN</strong> dentro del presupuesto de área de <strong>4×2 tiles</strong> de Tiny Tapeout.</p>
-<h2 id="2-generacion-del-macro-openram-sky130_sram_32x32">2. Generación del Macro OpenRAM (<code>sky130_sram_32x32</code>)</h2>
-<p>El macro se compila con el generador de memorias OpenRAM configurado para la tecnología SkyWater 130nm.</p>
-<h3 id="21-archivo-de-configuracion-sram_32x32_configpy">2.1 Archivo de Configuración (<code>sram_32x32_config.py</code>)</h3>
-<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Capacidad: 32 palabras x 32 bits (128 bytes)</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">word_size</span> <span class="o">=</span> <span class="mi">32</span>              <span class="c1"># Ancho de palabra: 32 bits (4 bytes)</span>
+<p>Este apartado describe el proceso de creación del macro de memoria RAM estática síncrona de <strong>dos puertos</strong> (<strong>OpenRAM 32×32 2RW</strong>, 32 palabras de 32 bits = 128 bytes) a través de <strong>OpenRAM</strong> sobre la tecnología SkyWater 130nm (Sky130A), dimensionado para reemplazar el banco de registros (<em>registerFile</em>) del procesador <strong>FemtoRV32 Quark</strong> dentro del presupuesto de área de <strong>4×2 tiles</strong> de Tiny Tapeout.</p>
+<h2 id="1-analisis-de-area-en-4x2-tiles">1 Análisis de Área en <code>4x2</code> Tiles</h2>
+<p>El bloque asignado de <strong><code>4x2</code> tiles</strong> en Tiny Tapeout ofrece un área total de aproximadamente <strong><span class="arithmatex">\(144,288\ \mu\text{m}^2\)</span></strong> (<span class="arithmatex">\(\approx 668\ \mu\text{m} \times 216\ \mu\text{m}\)</span>, equivalente a 8 <em>tiles</em>).</p>
+<p>Al reemplazar los 32 registros de 32 bits implementados con <em>flip-flops</em> (1,024 <em>flip-flops</em> + lógica de multiplexación) por un macro físico <strong>OpenRAM de 2 puertos (<code>2RW</code>)</strong>, se logra:</p>
+<ul>
+<li><strong>Lectura simultánea de dos operandos (<code>rs1</code> y <code>rs2</code>)</strong> en un mismo ciclo de reloj.</li>
+<li><strong>Reducción significativa de área de celdas estándar</strong> y congestión de enrutamiento, manteniendo holgura suficiente en los <code>4x2</code> tiles para la lógica de control, periféricos y síntesis de árbol de reloj (<em>CTS</em>).</li>
+</ul>
+<h2 id="2-generacion-del-macro-openram-sky130_sram_32x32_2rw">2. Generación del Macro OpenRAM (<code>sky130_sram_32x32_2rw</code>)</h2>
+<p>El macro se compila con el generador de memorias OpenRAM configurado para la tecnología SkyWater 130nm con <strong>2 puertos síncronos de lectura/escritura (<code>num_rw_ports = 2</code>)</strong>.</p>
+<h3 id="21-archivo-de-configuracion-sram_32x32_2rw_configpy">2.1 Archivo de Configuración (<code>sram_32x32_2rw_config.py</code>)</h3>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Capacidad: 32 palabras x 32 bits (128 bytes) - 2 Puertos RW</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">word_size</span> <span class="o">=</span> <span class="mi">32</span>              <span class="c1"># Ancho de palabra: 32 bits</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">num_words</span> <span class="o">=</span> <span class="mi">32</span>              <span class="c1"># Profundidad: 32 palabras (5 bits de dirección)</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">write_size</span> <span class="o">=</span> <span class="mi">8</span>              <span class="c1"># Granularidad de escritura: genera el pin wmask0[3:0]</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">num_rw_ports</span> <span class="o">=</span> <span class="mi">1</span>            <span class="c1"># 1 puerto de lectura/escritura síncrono (1RW)</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">num_r_ports</span> <span class="o">=</span> <span class="mi">0</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">num_w_ports</span> <span class="o">=</span> <span class="mi">0</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">words_per_row</span> <span class="o">=</span> <span class="mi">1</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># Requerido en Sky130 para simetría par en columnas de sensado</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">num_spare_cols</span> <span class="o">=</span> <span class="mi">1</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">tech_name</span> <span class="o">=</span> <span class="s2">"sky130A"</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1"># Opciones de compilación física</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">nominal_corner_only</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">analytical_delay</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">route_supplies</span> <span class="o">=</span> <span class="s2">"ring"</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">check_lvsdrc</span> <span class="o">=</span> <span class="kc">True</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">output_name</span> <span class="o">=</span> <span class="s2">"sky130_sram_32x32"</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">"macro_32x32"</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">num_rw_ports</span> <span class="o">=</span> <span class="mi">2</span>            <span class="c1"># 2 puertos síncronos de lectura/escritura (2RW)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">num_r_ports</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">num_w_ports</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">words_per_row</span> <span class="o">=</span> <span class="mi">1</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Requerido en Sky130 para simetría par en columnas de sensado</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">num_spare_cols</span> <span class="o">=</span> <span class="mi">1</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">tech_name</span> <span class="o">=</span> <span class="s2">"sky130A"</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="c1"># Opciones de compilación física</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">nominal_corner_only</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">analytical_delay</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">route_supplies</span> <span class="o">=</span> <span class="s2">"ring"</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">check_lvsdrc</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">output_name</span> <span class="o">=</span> <span class="s2">"sky130_sram_32x32"</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">"macro_32x32_2rw"</span>
 </code></pre></div>
-<p>Granularidad de escritura
-<img alt="Descripción de la imagen" src="../../../img/development/ram/arquitectura.png" /></p>
 <details class="note">
-<summary>Por qué se incluye <code>num_spare_cols = 1</code> y Máscara de Escritura (<code>write_size = 8</code>)</summary>
+<summary>Por qué se incluye <code>num_spare_cols = 1</code> y <code>num_rw_ports = 2</code></summary>
 <ol>
-<li><strong>Máscara de Byte (<code>wmask0[3:0]</code>):</strong> Con <code>write_size = 8</code> y <code>word_size = 32</code>, OpenRAM divide la fila en 4 campos independientes de 8 bits. La señal <code>wmask0[0]</code> controla los bits <code>[7:0]</code>, <code>wmask0[1]</code> los bits <code>[15:8]</code>, <code>wmask0[2]</code> los bits <code>[23:16]</code> y <code>wmask0[3]</code> los bits <code>[31:24]</code>. Esto permite que el procesador RISC-V ejecute instrucciones <code>sb</code> (<em>store byte</em>) y <code>sh</code> (<em>store halfword</em>) directamente sin destruir los bytes adyacentes de la palabra.</li>
-<li><strong>Bus de 33 bits y Columna de Reserva (<code>num_spare_cols = 1</code>):</strong> En SkyWater 130nm, la celda SRAM de 6 transistores (<code>sky130_fd_bd_sram__sram_sp_cell_opt1</code>) requiere restricciones de simetría física y paridad en los amplificadores de sentido (<em>sense amplifiers</em>). OpenRAM exige <code>num_spare_cols = 1</code>, generando un bus de 33 bits (<code>din0[32:0]</code>, <code>dout0[32:0]</code>) y una señal <code>spare_wen0</code>. En el hardware, los 32 bits útiles se conectan al bus de datos y el bit 32 se fija a <code>0</code> con <code>spare_wen0 = 1'b0</code>.</li>
+<li><strong>Doble Puerto (<code>num_rw_ports = 2</code>):</strong> Un procesador RISC-V necesita leer dos registros fuente (<code>rs1</code> y <code>rs2</code>) al mismo tiempo durante la decodificación/lectura de operandos. Al habilitar 2 puertos RW independientes, el <strong>Puerto 0</strong> lee <code>rs1</code> y escribe <code>rd</code>, mientras que el <strong>Puerto 1</strong> lee <code>rs2</code> en paralelo.</li>
+<li><strong>Bus de 33 bits y Columna de Reserva (<code>num_spare_cols = 1</code>):</strong> En SkyWater 130nm, la celda SRAM de 6 transistores (<code>sky130_fd_bd_sram__sram_sp_cell_opt1</code>) requiere restricciones de simetría física y paridad en los amplificadores de sentido (<em>sense amplifiers</em>). OpenRAM exige <code>num_spare_cols = 1</code>, generando buses de 33 bits (<code>din0[32:0]</code>, <code>dout0[32:0]</code>, <code>din1[32:0]</code>, <code>dout1[32:0]</code>) y señales <code>spare_wen0</code> / <code>spare_wen1</code>. En el hardware, los 32 bits útiles se conectan al procesador y el bit 32 se fija a <code>0</code> con <code>spare_wen0 = 1'b0</code> y <code>spare_wen1 = 1'b0</code>.</li>
 </ol>
 </details>
 <h3 id="22-archivos-del-macro-producidos">2.2 Archivos del Macro Producidos</h3>
-<p>Los archivos resultantes se alojan en el directorio <code>femto_UN/macros/</code>:
+<p>Los archivos resultantes se alojan en el directorio <code>src/macros/</code>:
 * <code>sky130_sram_32x32.gds</code>: Layout físico GDSII.
 <img alt="Descripción de la imagen" src="../../../img/development/ram/ram.png" />
 * <code>sky130_sram_32x32.lef</code>: Información abstracta de geometría y pines para Place &amp; Route (PnR).
-* <code>sky130_sram_32x32_TT_1p8V_25C.lib</code>: Modelo de tiempos y potencia Liberty (<em>timing corner</em> típico 1.8V, 25°C).
-* <code>sky130_sram_32x32.v</code>: Modelo funcional de simulación Verilog.
-* <code>sky130_sram_32x32.sp</code>: Netlist SPICE con transistores extraídos para LVS.</p>
+* <code>sky130_sram_32x32.lib</code>: Modelo de tiempos y potencia Liberty (<em>timing corner</em> típico 1.8V, 25°C).
+* <code>sky130_sram_32x32.v</code> / <code>sky130_sram_32x32_2rw.v</code>: Modelo funcional de simulación Verilog con ambos puertos.</p>
 <hr />
 <details class="info">
 <summary>Datasheet OpenRAM: sky130_sram_32x32 (Clic para expandir)</summary>
@@ -1108,27 +1163,34 @@
 <ul>
 <li><a href="../../../assets/openram/sky130_sram_32x32.lef">Descargar archivo LEF (sky130_sram_32x32.lef)</a></li>
 </ul>
-<h2 id="3-modelo-blackbox-verilog-sky130_sram_32x32_bbv">3. Modelo Blackbox Verilog (<code>sky130_sram_32x32_bb.v</code>)</h2>
-<p>Para que Yosys reconozca el macro como un bloque pre-sintetizado durante la síntesis lógica sin inferir compuertas internas, se define el <em>blackbox</em> respetando la totalidad de pines del archivo LEF:</p>
+<h2 id="3-modelo-blackbox-verilog-sky130_sram_32x32_2rw">3. Modelo Blackbox Verilog (<code>sky130_sram_32x32_2rw</code>)</h2>
+<p>Para que Yosys reconozca el macro de dos puertos como un bloque pre-sintetizado durante la síntesis lógica sin inferir compuertas internas, se define el módulo respetando la totalidad de pines de ambos puertos:</p>
 <div class="language-verilog highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cm">/* verilator lint_off UNUSED */</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">module</span><span class="w"> </span><span class="n">sky130_sram_32x32</span><span class="w"> </span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">module</span><span class="w"> </span><span class="n">sky130_sram_32x32_2rw</span><span class="w"> </span><span class="p">(</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="no">`ifdef</span><span class="w"> </span><span class="n">USE_POWER_PINS</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="k">inout</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">vccd1</span><span class="p">,</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">inout</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">vssd1</span><span class="p">,</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="no">`endif</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">clk0</span><span class="p">,</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">csb0</span><span class="p">,</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">web0</span><span class="p">,</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">3</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w">  </span><span class="n">wmask0</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="c1">// Puerto 0: RW</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">clk0</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">csb0</span><span class="p">,</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">web0</span><span class="p">,</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">spare_wen0</span><span class="p">,</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">4</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w">  </span><span class="n">addr0</span><span class="p">,</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">32</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">din0</span><span class="p">,</span>
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="k">output</span><span class="w"> </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">32</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">dout0</span>
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">);</span>
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="k">endmodule</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="cm">/* verilator lint_on UNUSED */</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="k">output</span><span class="w"> </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">32</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">dout0</span><span class="p">,</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="c1">// Puerto 1: RW</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">clk1</span><span class="p">,</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">csb1</span><span class="p">,</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">web1</span><span class="p">,</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w">        </span><span class="n">spare_wen1</span><span class="p">,</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">4</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w">  </span><span class="n">addr1</span><span class="p">,</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="k">input</span><span class="w">  </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">32</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">din1</span><span class="p">,</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="k">output</span><span class="w"> </span><span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">32</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">dout1</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="p">);</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="k">endmodule</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="cm">/* verilator lint_on UNUSED */</span>
 </code></pre></div>
-<p>El archivo se almacena en <code>femto_UN/macros/sky130_sram_32x32_bb.v</code> y en <code>femto_UN/src/sky130_sram_32x32_bb.v</code>.</p>
 <hr />
 <h2 id="4-resumen-de-archivos-generados">4. Resumen de Archivos Generados</h2>
 <table>
@@ -1141,39 +1203,24 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>sram_32x32_config.py</code></td>
-<td style="text-align: left;"><code>open_ram/OpenRAM/</code></td>
-<td style="text-align: left;">Script de configuración para el compilador OpenRAM.</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>sky130_sram_32x32.gds</code></td>
-<td style="text-align: left;"><code>femto_UN/macros/</code></td>
-<td style="text-align: left;">Layout físico GDSII del macro (<span class="arithmatex">\(310.68\ \mu\text{m} \times 160.44\ \mu\text{m}\)</span>).</td>
+<td style="text-align: left;"><code>src/macros/</code></td>
+<td style="text-align: left;">Layout físico GDSII del macro de 2 puertos.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>sky130_sram_32x32.lef</code></td>
-<td style="text-align: left;"><code>femto_UN/macros/</code></td>
+<td style="text-align: left;"><code>src/macros/</code></td>
 <td style="text-align: left;">Definición abstracta LEF (geometría y pines para PnR).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>sky130_sram_32x32_TT_1p8V_25C.lib</code></td>
-<td style="text-align: left;"><code>femto_UN/macros/</code></td>
+<td style="text-align: left;"><code>sky130_sram_32x32.lib</code></td>
+<td style="text-align: left;"><code>src/macros/</code></td>
 <td style="text-align: left;">Modelo de tiempos y potencia Liberty (<code>1.8 V</code>, <code>25 °C</code>).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>sky130_sram_32x32.v</code></td>
-<td style="text-align: left;"><code>femto_UN/macros/</code></td>
-<td style="text-align: left;">Modelo funcional Verilog para simulación síncrona.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>sky130_sram_32x32.sp</code></td>
-<td style="text-align: left;"><code>femto_UN/macros/</code></td>
-<td style="text-align: left;">Netlist SPICE con transistores extraídos para LVS.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>sky130_sram_32x32_bb.v</code></td>
-<td style="text-align: left;"><code>femto_UN/macros/</code> y <code>femto_UN/src/</code></td>
-<td style="text-align: left;">Módulo Blackbox para síntesis lógica con Yosys.</td>
+<td style="text-align: left;"><code>sky130_sram_32x32.v</code> / <code>sky130_sram_32x32_2rw.v</code></td>
+<td style="text-align: left;"><code>src/macros/</code> y <code>src/</code></td>
+<td style="text-align: left;">Modelo funcional Verilog para simulación síncrona de 2 puertos.</td>
 </tr>
 </tbody>
 </table>
