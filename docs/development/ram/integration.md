@@ -1,132 +1,103 @@
-## 4. Integración en el SoC (`femto_UN/src/femto.v`)
+## 4. Integración en el Procesador (`femtorv32_quark_un_irq_2p.v`)
 
-La integración se lleva a cabo en el archivo top-level del SoC `femto.v`, conectando la memoria directamente al bus del procesador `FemtoRV32 Quark` sin alterar los módulos de periféricos existentes.
+En esta arquitectura, la memoria **OpenRAM de 2 puertos (`sky130_sram_32x32_2rw`)** reemplaza directamente al banco de registros basado en *flip-flops* (`registerFile` de 32 palabras × 32 bits) dentro del núcleo `FemtoRV32 Quark`. De este modo se reduce drásticamente el consumo de área y registros secuenciales, manteniendo la lectura simultánea de dos operandos (`rs1` y `rs2`).
 
-### 4.1 Mapeo de Direcciones (Memory Map)
+### 4.1 Arquitectura de Dos Puertos (2RW)
 
-Se habilita la línea de selección `cs[4]` (`7'b0010000`) en el rango base `0x00410000` (128 bytes, desde `0x00410000` hasta `0x0041007F`):
+La memoria se instancia como `regfile_sram` dentro del procesador:
 
-```verilog hl_lines="7"
-  // Decodificador de direcciones
-  always @*
-  begin
-      case (mem_address)
-        16'h0000: cs = 7'b0000001;  // Flash SPI (Programa)
-        16'h0040: cs = 7'b0100000;  // UART
-        16'h0041: cs = 7'b0010000;  // OpenRAM Interna (32x32, 128 bytes)
-        16'h0001: cs = 7'b1000000;  // SPI RAM externa
-        default:  cs = 7'b0000001;
-      endcase
-  end
-```
+* **Puerto 0 (`RW` — Lectura de `rs1` y Escritura de `rd`):** En el estado `WAIT_INSTR` lee el registro fuente `rs1` (`mem_rdata[19:15]`). En los estados `EXECUTE` o `WAIT_ALU_OR_MEM`, escribe el resultado `writeBackData` en el registro destino `rdId` (si `writeBack` está activo y `rdId != 0`).
+* **Puerto 1 (`RW` usado como `R` — Lectura de `rs2`):** En el estado `WAIT_INSTR` lee en paralelo el segundo registro fuente `rs2` (`mem_rdata[24:20]`), manteniendo `web1 = 1'b1` y `din1 = 33'd0`.
 
-### 4.2 Instanciación del Macro y Handshake
-
-```verilog hl_lines="19-39"
-   MappedSPIFlash mapped_spi_flash(
-      .clk(clk),
-      .reset(resetn),
-      .rstrb(cs[0] & rd),
-      .word_address(mem_address[21:2]),
-      .rdata(RAM_rdata),
-      .rbusy(mapped_spi_flash_rbusy),
-      .CLK(spi_clk),
-      .CS_N(spi_cs_n),
-      .MISO(spi_miso),
-      .MOSI(spi_mosi)
-   );
-
-   wire [31:0] uart_dout;
-   // wire [31:0] dpram_dout;
-   // ============== OpenRAM Internal SRAM (32x32) ========================
-
-   wire [32:0] sram_dout_raw;
-   wire [31:0] sram_dout = sram_dout_raw[31:0];
-   wire sram_cs  = (mem_address == 16'h0041);
-   wire sram_csb = ~(sram_cs & (mem_rstrb | wr));
-   wire sram_web = ~(sram_cs & wr);
-
-   sky130_sram_32x32 u_sram (
-`ifdef USE_POWER_PINS
-      .vccd1(1'b1),
-      .vssd1(1'b0),
-`endif
-      .clk0(clk),
-      .csb0(sram_csb),
-      .web0(sram_web),
-      .wmask0(mem_wmask),
-      .spare_wen0(1'b0),
-      .addr0(mem_address[6:2]),
-      .din0({1'b0, mem_wdata[31:0]}),
-      .dout0(sram_dout_raw)
-   );
-```
-
-
-
-### 4.3 Multiplexor de Lectura de Datos (`mem_rdata`)
-
-Al poseer un ancho nativo de 32 bits, la salida de la OpenRAM se conecta de forma directa al bus de lectura `mem_rdata` sin requerir alineaciones ni ceros adicionales:
+### 4.2 Instanciación del Macro y Control Combinacional
 
 ```verilog
-  always @*
-  begin
-      case (cs)
-        7'b1000000: mem_rdata = dpram_dout;
-        7'b0100000: mem_rdata = uart_dout;
-        7'b0010000: mem_rdata = sram_dout; // Lectura OpenRAM directa (32 bits)
-        7'b0000001: mem_rdata = RAM_rdata;
-        default:    mem_rdata = 32'h00000000;
-      endcase
-  end
+   assign rf_din0 = writeBackData;
+
+   sky130_sram_32x32_2rw regfile_sram (
+`ifdef USE_POWER_PINS
+      .vccd1      (vccd1),
+      .vssd1      (vssd1),
+`endif
+      // Puerto 0 (RW): lee rs1 en WAIT_INSTR y escribe rd en EXECUTE/WAIT_ALU_OR_MEM
+      .clk0       (clk),
+      .csb0       (rf_csb0),
+      .web0       (rf_web0),
+      .spare_wen0 (1'b0),
+      .addr0      (rf_addr0),
+      .din0       ({1'b0, rf_din0}),
+      .dout0      (rf_dout0_w),
+      // Puerto 1 (RW usado como R): lee rs2 en paralelo en WAIT_INSTR
+      .clk1       (clk),
+      .csb1       (rf_csb1),
+      .web1       (1'b1),
+      .spare_wen1 (1'b0),
+      .addr1      (rf_addr1),
+      .din1       (33'd0),
+      .dout1      (rf_dout1_w)
+   );
+```
+
+### 4.3 Máquina de Control de Puertos
+
+```verilog
+   always @(*) begin
+      rf_csb0  = 1'b1;
+      rf_web0  = 1'b1;
+      rf_addr0 = 5'd0;
+      rf_csb1  = 1'b1;
+      rf_addr1 = 5'd0;
+      if (reset) begin
+         case (state)
+            WAIT_INSTR: begin
+               if (!mem_rbusy && !rf_ready) begin
+                  rf_csb0  = 1'b0;
+                  rf_web0  = 1'b1;             // lectura simultánea rs1
+                  rf_addr0 = mem_rdata[19:15];
+                  rf_csb1  = 1'b0;             // lectura simultánea rs2
+                  rf_addr1 = mem_rdata[24:20];
+               end
+            end
+            EXECUTE: begin
+               if (!needToWait && writeBack && (rdId != 5'd0)) begin
+                  rf_csb0  = 1'b0;
+                  rf_web0  = 1'b0;             // escritura rápida en rd
+                  rf_addr0 = rdId;
+               end
+            end
+         endcase
+      end
+   end
 ```
 
 ??? note "Análisis de Señales de Control y Puertos"
-    * **`addr0` (`mem_address[6:2]`):** Se toman 5 bits (`[6:2]`) para indexar las **32 palabras** ($2^5 = 32$). Las direcciones efectivas avanzan de 4 en 4 bytes (`0x00410000`, `0x00410004`, ..., `0x0041007C`), cubriendo los 128 bytes asignados.
-    * **`wmask0[3:0]` (`mem_wmask[3:0]`):** Conexión 1 a 1 de la máscara de bytes generada por el núcleo FemtoRV32, permitiendo escrituras selectivas a nivel de byte (`sb`), media palabra (`sh`) o palabra completa (`sw`).
-    * **`din0` (`{1'b0, mem_wdata[31:0]}`):** Los 32 bits útiles de datos se transfieren directamente desde `mem_wdata`, fijando el bit 32 de la columna de reserva en `1'b0`.
-    * **`spare_wen0` (`1'b0`):** Deshabilita de forma permanente la escritura en la columna de reserva de Sky130.
-    * **`csb0` y `web0`:** Señales de habilitación activas en bajo (*active-low*). En lectura (`sram_cs & mem_rstrb`), `csb0=0` y `web0=1`. En escritura (`sram_cs & wr`), `csb0=0` y `web0=0`.
-
-??? important "Temporización del Procesador FemtoRV32 Quark y Wait-States"
-    El núcleo FemtoRV32 Quark implementa la siguiente condición para transicionar de estado:
-    ```verilog
-    wire needToWait = isLoad | isStore | (isALU & funct3IsShift);
-    ```
-    Esto significa que el procesador **siempre** entra al estado `WAIT_ALU_OR_MEM` durante exactamente 1 ciclo de reloj en toda instrucción de lectura (`isLoad`) y escritura (`isStore`):
-    
-    1. **Ciclo `EXECUTE`:** El procesador evalúa la dirección efectiva (`loadstore_addr`), activa `mem_rstrb = 1` y selecciona el macro (`csb0 = 0`, `web0 = 1`). En el flanco positivo de reloj que cierra este ciclo, OpenRAM muestrea la dirección.
-    2. **Ciclo `WAIT_ALU_OR_MEM`:** Durante este ciclo, OpenRAM entrega el dato leído en `dout0`. En el siguiente flanco de reloj de subida, el banco de registros captura `writeBackData` y el procesador avanza a `FETCH_INSTR`.
-    
-    Por lo tanto, **no se requiere ninguna señal artificial `sram_rbusy`**. Si se agregara un `rbusy` de 1 ciclo adicional, se forzaría al procesador a esperar 2 ciclos en `WAIT_ALU_OR_MEM`, provocando que el modelo OpenRAM invalide la salida a `'x'` al deseleccionarse `csb0`.
+    * **`addr0[4:0]` y `addr1[4:0]`:** Seleccionan simultáneamente los 32 registros de propósito general (`x0`–`x31`) de la arquitectura RV32I.
+    * **`din0` (`{1'b0, rf_din0}`) y `din1` (`33'd0`):** El bus físico es de 33 bits por la columna de reserva de Sky130; el bit 32 se fija en `0` y `spare_wen0` / `spare_wen1` permanecen en `1'b0`.
+    * **`csb0`, `web0`, `csb1`, `web1`:** Activos en bajo (*active-low*). El Puerto 1 se fija en modo lectura (`web1 = 1'b1`), mientras que el Puerto 0 alterna entre lectura (`web0 = 1'b1`) y escritura (`web0 = 1'b0`).
 
 ---
 
-## 5. Configuración de OpenLane (`config.json`)
+## 5. Configuración de OpenLane (`src/config.json` y `macro_placement.cfg`)
 
-En `femto_UN/src/config.json`, se actualizan las directivas para la inclusión del macro 32x32, colocación estática y conexión de redes de potencia:
+En `src/config.json`, se declaran las rutas del macro en `src/macros/`, las restricciones de capas para Tiny Tapeout (`met4`) y la conexión de los rieles de alimentación `VPWR` / `VGND` hacia `femto0.CPU.regfile_sram`:
 
 ```json
-  "//": "OpenRAM Hard Macro Configuration",
-  "MACROS": {
-    "sky130_sram_32x32": {
-      "gds": ["dir::../macros/sky130_sram_32x32.gds"],
-      "lef": ["dir::../macros/sky130_sram_32x32.lef"],
-      "instances": {
-        "femto0.u_sram": {
-          "location": [15, 30],
-          "orientation": "N"
-        }
-      },
-      "nl": ["dir::../macros/sky130_sram_32x32.v"]
-    }
-  },
-  "EXTRA_LEFS": ["dir::../macros/sky130_sram_32x32.lef"],
-  "EXTRA_GDS_FILES": ["dir::../macros/sky130_sram_32x32.gds"],
-  "EXTRA_LIBS": ["dir::../macros/sky130_sram_32x32_TT_1p8V_25C.lib"],
   "PDN_MACRO_CONNECTIONS": [
-    "femto0.u_sram vccd1 vssd1 vccd1 vssd1"
-  ]
+    "femto0.CPU.regfile_sram VPWR VGND vccd1 vssd1"
+  ],
+  "EXTRA_LEFS": [
+    "dir::macros/sky130_sram_32x32.lef"
+  ],
+  "EXTRA_LIBS": [
+    "dir::macros/sky130_sram_32x32.lib"
+  ],
+  "EXTRA_GDS": [
+    "dir::macros/sky130_sram_32x32.gds"
+  ],
+  "EXTRA_VERILOG_MODELS": [
+    "dir::macros/sky130_sram_32x32.v"
+  ],
+  "MACRO_PLACEMENT_CFG": "dir::macro_placement.cfg"
 ```
 
 ---
@@ -135,36 +106,36 @@ En `femto_UN/src/config.json`, se actualizan las directivas para la inclusión d
 
 ### 5.1 Ubicación Física (Floorplan)
 
-Se define la ubicación en el archivo `config.json` de OpenLane en las coordenadas:
+La ubicación del macro se define en `src/macro_placement.cfg`:
 
-* **Posición:** `[15.0, 30.0]` $\mu\text{m}$
+```text
+femto0.CPU.regfile_sram 30 30 N
+```
+
+* **Posición:** `[30, 30]` $\mu\text{m}$
 * **Orientación:** `N` (Normal)
-* **Ocupación espacial:**
-    * **Eje $X$:** de $15.0\,\mu\text{m}$ a $325.68\,\mu\text{m}$ ($310.68\,\mu\text{m}$ de ancho).
-    * **Eje $Y$:** de $30.0\,\mu\text{m}$ a $190.44\,\mu\text{m}$ ($160.44\,\mu\text{m}$ de alto).
 
-Esta colocación optimiza la distribución en el die de 4x2 tiles, ubicando el macro en la parte izquierda y dejando $94,442\,\mu\text{m}^2$ ($65.5\%$) libres en la región central y derecha para el enrutamiento y las celdas estándar de la CPU y periféricos.
+Esta colocación ubica el macro de dos puertos dentro del área de `4x2` tiles dejando margen suficiente para los anillos de alimentación y el enrutamiento de las celdas estándar del procesador.
 
 ---
 
 ## 6. Configuración de Tiny Tapeout (`info.yaml`)
 
-Se agrega el modelo *blackbox* a la lista de fuentes compilables por OpenLane dentro de `info.yaml`:
+En `info.yaml` se configuran los `4x2` tiles, el módulo top `tt_um_femto` y la lista de archivos fuente:
 
 ```yaml
-  # How many tiles your design occupies?
   tiles: "4x2"
-
-  top_module:  "tt_um_femto"
-
+  top_module: "tt_um_femto"
   source_files:
     - "femto.v"
-    - "MappedSPIRAM.v"
-    - "MappedSPIFlash.v"
+    - "femtorv32_quark_un_irq.v"
     - "perip_uart.v"
     - "uart.v"
-    - "femtorv32_quark_un_irq.v"
-    - "sky130_sram_32x32_bb.v"
+    - "perip_mult.v"
+    - "mult.v"
+    - "bram.v"
+    - "MappedSPIFlash.v"
+    - "MappedSPIRAM.v"
 ```
 
 ---

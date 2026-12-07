@@ -14,8 +14,11 @@ nav:
       - Implementación RAM:
           - development/ram/ram_implementation.md
           - Integracion con el ASIC: development/ram/integration.md
+          - Implementación Pila: development/ram/stack_implementation.md
+          - Bug de Pila - Solución: development/ram/stack_bug_solution.md
           - Simulación: development/ram/simulation.md
           - Entorno y Simulación en TinyTapeout: development/ram/tinytapeout_env.md
+      - Despliegue en Tiny Tapeout (GitHub & OpenLane): development/tinytapeout_github.md
 
 markdown_extensions:
   - attr_list
