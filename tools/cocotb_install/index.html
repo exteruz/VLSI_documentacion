@@ -1442,9 +1442,12 @@
 <p><img alt="Espacio para imagen: Abrir la terminal en Linux" src="../../img/tools/linux_terminal.png" /></p>
 <h3 id="paso-2-actualizar-el-sistema-e-instalar-python-y-herramientas-base">Paso 2: Actualizar el sistema e instalar Python y herramientas base</h3>
 <p>Copiar y pegar el siguiente comando en la terminal y presionar <strong>Enter</strong> (el sistema solicitará la contraseña de usuario; al escribirla no se mostrarán puntos ni asteriscos, lo cual es normal):</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Terminal</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>python3-venv<span class="w"> </span>make<span class="w"> </span>git
 </code></pre></div>
+</div>
 <p><img alt="Espacio para imagen: Instalación de paquetes base en Linux" src="../../img/tools/linux_apt_install.png" /></p>
 <h3 id="paso-3-crear-una-carpeta-y-un-entorno-virtual-para-cocotb">Paso 3: Crear una carpeta y un entorno virtual para Cocotb</h3>
 <details class="note">
@@ -1452,21 +1455,30 @@
 <p>Crea una carpeta aislada para Python, evitando conflictos con otros programas del sistema. Al ejecutar <code>source venv/bin/activate</code>, la terminal utiliza temporalmente ese entorno; al cerrarla, todo vuelve a la normalidad.</p>
 </details>
 <p>Crear una carpeta llamada <code>cocotb_env</code> en el directorio personal y activar el entorno virtual:</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Terminal</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/cocotb_env
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>~/cocotb_env
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">source</span><span class="w"> </span>venv/bin/activate
 </code></pre></div>
+</div>
 <p>Al inicio de la línea en la terminal aparecerá <code>(venv)</code>, lo que indica que el entorno virtual se encuentra activo.</p>
 <p><img alt="Espacio para imagen: Entorno virtual activado con (venv)" src="../../img/tools/linux_venv_active.png" /></p>
 <h3 id="paso-4-instalar-cocotb">Paso 4: Instalar Cocotb</h3>
 <p>Con <code>(venv)</code> activo, ejecutar:</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Terminal</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>cocotb
 </code></pre></div>
+</div>
 <h3 id="paso-5-verificar-la-instalacion">Paso 5: Verificar la instalación</h3>
 <p>Ejecutar el siguiente comando para comprobar que Cocotb responde correctamente:</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Terminal</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cocotb-config<span class="w"> </span>--version
 </code></pre></div>
+</div>
 <p><img alt="Espacio para imagen: Verificación de versión de Cocotb" src="../../img/tools/linux_verify.png" /></p>
 <hr />
 <h2 id="opcion-2-instalacion-en-windows">Opción 2: Instalación en Windows</h2>
@@ -1476,8 +1488,11 @@
 <li>Abrir el menú <strong>Inicio</strong>, escribir <strong>PowerShell</strong>, hacer clic derecho sobre <strong>Windows PowerShell</strong> y seleccionar <strong>Ejecutar como administrador</strong>.</li>
 <li>Escribir el siguiente comando y presionar <strong>Enter</strong>:</li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en PowerShell (Administrador)</p>
 <div class="language-powershell highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>
 </code></pre></div>
+</div>
 <ol>
 <li>Al finalizar, <strong>reiniciar el equipo</strong>.</li>
 <li>Al iniciar nuevamente, se abrirá una ventana solicitando crear un <strong>nombre de usuario</strong> y una <strong>contraseña</strong> para Ubuntu (es importante recordar esa contraseña).</li>
@@ -1486,26 +1501,38 @@
 <p><img alt="Espacio para imagen: Configuración inicial de usuario en Ubuntu WSL" src="../img/tools/windows_ubuntu_setup.png" /></p>
 <h3 id="paso-2-instalar-python-y-cocotb-dentro-de-ubuntu-wsl">Paso 2: Instalar Python y Cocotb dentro de Ubuntu (WSL)</h3>
 <p>Una vez dentro de la ventana de Ubuntu en Windows, los pasos son idénticos a los de Linux:</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Terminal</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>python3-venv<span class="w"> </span>make<span class="w"> </span>git
 </code></pre></div>
+</div>
 <p>Luego, crear y activar el entorno virtual e instalar Cocotb:</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Ubuntu (WSL)</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/cocotb_env
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">cd</span><span class="w"> </span>~/cocotb_env
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">source</span><span class="w"> </span>venv/bin/activate
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>pip<span class="w"> </span>install<span class="w"> </span>cocotb
 </code></pre></div>
+</div>
 <p><img alt="Espacio para imagen: Cocotb instalado en Ubuntu WSL" src="../img/tools/windows_cocotb_installed.png" /></p>
 <h3 id="paso-3-verificar-la-instalacion">Paso 3: Verificar la instalación</h3>
 <p>Comprobar que la instalación fue exitosa ejecutando:</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Terminal</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cocotb-config<span class="w"> </span>--version
 </code></pre></div>
+</div>
 <hr />
 <h2 id="recordatorio-importante-para-futuras-sesiones">Recordatorio importante para futuras sesiones</h2>
 <p>Cada vez que se cierre la terminal y se vuelva a abrir para trabajar con Cocotb, únicamente será necesario activar nuevamente el entorno virtual ejecutando:</p>
+<div class="admonition tip">
+<p class="admonition-title">Ejecutar en Terminal</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">source</span><span class="w"> </span>~/cocotb_env/venv/bin/activate
 </code></pre></div>
+</div>
 <p>Si aparece <code>(venv)</code> al inicio de la línea, el entorno está listo para utilizar Cocotb.</p>
 
 
