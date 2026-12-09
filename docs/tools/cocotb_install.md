@@ -25,10 +25,11 @@ Presionar las teclas `Ctrl + Alt + T` al mismo tiempo (o buscar **Terminal** en 
 ### Paso 2: Actualizar el sistema e instalar Python y herramientas base
 Copiar y pegar el siguiente comando en la terminal y presionar **Enter** (el sistema solicitará la contraseña de usuario; al escribirla no se mostrarán puntos ni asteriscos, lo cual es normal):
 
-```bash
-sudo apt update
-sudo apt install -y python3 python3-pip python3-venv make git
-```
+!!! tip "Ejecutar en Terminal"
+    ```bash
+    sudo apt update
+    sudo apt install -y python3 python3-pip python3-venv make git
+    ```
 
 ![Espacio para imagen: Instalación de paquetes base en Linux](../img/tools/linux_apt_install.png)
 
@@ -39,12 +40,13 @@ sudo apt install -y python3 python3-pip python3-venv make git
 
 Crear una carpeta llamada `cocotb_env` en el directorio personal y activar el entorno virtual:
 
-```bash
-mkdir -p ~/cocotb_env
-cd ~/cocotb_env
-python3 -m venv venv
-source venv/bin/activate
-```
+!!! tip "Ejecutar en Terminal"
+    ```bash
+    mkdir -p ~/cocotb_env
+    cd ~/cocotb_env
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
 
 Al inicio de la línea en la terminal aparecerá `(venv)`, lo que indica que el entorno virtual se encuentra activo.
 
@@ -53,16 +55,18 @@ Al inicio de la línea en la terminal aparecerá `(venv)`, lo que indica que el 
 ### Paso 4: Instalar Cocotb
 Con `(venv)` activo, ejecutar:
 
-```bash
-pip install cocotb
-```
+!!! tip "Ejecutar en Terminal"
+    ```bash
+    pip install cocotb
+    ```
 
 ### Paso 5: Verificar la instalación
 Ejecutar el siguiente comando para comprobar que Cocotb responde correctamente:
 
-```bash
-cocotb-config --version
-```
+!!! tip "Ejecutar en Terminal"
+    ```bash
+    cocotb-config --version
+    ```
 
 ![Espacio para imagen: Verificación de versión de Cocotb](../img/tools/linux_verify.png)
 
@@ -76,9 +80,10 @@ En Windows, la forma más sencilla y compatible de utilizar Cocotb consiste en a
 1. Abrir el menú **Inicio**, escribir **PowerShell**, hacer clic derecho sobre **Windows PowerShell** y seleccionar **Ejecutar como administrador**.
 2. Escribir el siguiente comando y presionar **Enter**:
 
-```powershell
-wsl --install
-```
+!!! tip "Ejecutar en PowerShell (Administrador)"
+    ```powershell
+    wsl --install
+    ```
 
 3. Al finalizar, **reiniciar el equipo**.
 4. Al iniciar nuevamente, se abrirá una ventana solicitando crear un **nombre de usuario** y una **contraseña** para Ubuntu (es importante recordar esa contraseña).
@@ -90,29 +95,32 @@ wsl --install
 ### Paso 2: Instalar Python y Cocotb dentro de Ubuntu (WSL)
 Una vez dentro de la ventana de Ubuntu en Windows, los pasos son idénticos a los de Linux:
 
-```bash
-sudo apt update
-sudo apt install -y python3 python3-pip python3-venv make git
-```
+!!! tip "Ejecutar en Terminal"
+    ```bash
+    sudo apt update
+    sudo apt install -y python3 python3-pip python3-venv make git
+    ```
 
 Luego, crear y activar el entorno virtual e instalar Cocotb:
 
-```bash
-mkdir -p ~/cocotb_env
-cd ~/cocotb_env
-python3 -m venv venv
-source venv/bin/activate
-pip install cocotb
-```
+!!! tip "Ejecutar en Ubuntu (WSL)"
+    ```bash
+    mkdir -p ~/cocotb_env
+    cd ~/cocotb_env
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install cocotb
+    ```
 
 ![Espacio para imagen: Cocotb instalado en Ubuntu WSL](../img/tools/windows_cocotb_installed.png)
 
 ### Paso 3: Verificar la instalación
 Comprobar que la instalación fue exitosa ejecutando:
 
-```bash
-cocotb-config --version
-```
+!!! tip "Ejecutar en Terminal"
+    ```bash
+    cocotb-config --version
+    ```
 
 ---
 
@@ -120,8 +128,9 @@ cocotb-config --version
 
 Cada vez que se cierre la terminal y se vuelva a abrir para trabajar con Cocotb, únicamente será necesario activar nuevamente el entorno virtual ejecutando:
 
-```bash
-source ~/cocotb_env/venv/bin/activate
-```
+!!! tip "Ejecutar en Terminal"
+    ```bash
+    source ~/cocotb_env/venv/bin/activate
+    ```
 
 Si aparece `(venv)` al inicio de la línea, el entorno está listo para utilizar Cocotb.
